@@ -256,6 +256,12 @@
     <string name="import_json_subtitle">Restaurar desde un archivo .json exportado de Linksi</string>
     <string name="import_browser_title">Importar marcadores del navegador</string>
     <string name="import_browser_subtitle">Importar desde exportación HTML de Chrome, Firefox, Safari</string>
+    <string name="import_mode_title">Modo de importación</string>
+    <string name="import_mode_subtitle">Elija cómo se manejan los enlaces y carpetas duplicados</string>
+    <string name="import_mode_sync">Sincronizar con carpetas importadas y limpiar duplicados</string>
+    <string name="import_mode_sync_desc">Importar a carpetas exactas o nuevas, reubicar duplicados y limpiar carpetas vacías</string>
+    <string name="import_mode_skip">Omitir duplicados</string>
+    <string name="import_mode_skip_desc">Ignorar cualquier URL que ya exista en Linksi</string>
     <string name="fetching_metadata_phase">Obteniendo metadatos…</string>
     <string name="fetching_metadata_desc">Obteniendo títulos e imágenes de vista previa para cada enlace. Esto puede tardar un momento.</string>
     <string name="please_wait">Por favor, espere…</string>

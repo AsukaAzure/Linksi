@@ -9,6 +9,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -34,7 +35,7 @@ class BackgroundImportManager @Inject constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var importJob: Job? = null
 
-    fun startImport(uri: Uri) {
+    fun startImport(uri: Uri, importMode: String = "sync_and_clean") {
         if (_progress.value.isImporting) return
         
         importJob = scope.launch {
@@ -133,32 +134,62 @@ class BackgroundImportManager @Inject constructor(
                 result.links.forEachIndexed { index, link ->
                     val normalizedUrl = normalizeUrl(link.url)
                     val existing = repository.getLinkByUrl(normalizedUrl)
+                    val targetFolderId = link.folderId?.let { folderIdMap[it] }
                     
                     if (existing != null) {
                         if (existing.inBin) {
                             // Restore from bin
                             repository.restoreFromBin(existing.id)
                             // Update folder if needed
-                            val targetFolderId = link.folderId?.let { folderIdMap[it] }
                             if (existing.folderId != targetFolderId) {
                                 repository.moveToFolder(existing.id, targetFolderId)
                             }
                             insertedLinks.add(existing.id to normalizedUrl)
                             importedCount++
                         } else {
-                            duplicateCount++
+                            if (importMode == "sync_and_clean") {
+                                if (existing.folderId == null && targetFolderId != null) {
+                                    // 1. Unorganized duplicate in Linksi -> move to targetFolderId
+                                    repository.moveToFolder(existing.id, targetFolderId)
+                                    insertedLinks.add(existing.id to normalizedUrl)
+                                    importedCount++
+                                } else if (existing.folderId != null && targetFolderId != null && existing.folderId != targetFolderId) {
+                                    // 2. Duplicate in a different old folder -> move to new targetFolderId
+                                    repository.moveToFolder(existing.id, targetFolderId)
+                                    insertedLinks.add(existing.id to normalizedUrl)
+                                    importedCount++
+                                } else {
+                                    // 3. Same exact folder or existing in folder and imported has no folder -> keep existing
+                                    duplicateCount++
+                                }
+                            } else {
+                                duplicateCount++
+                            }
                         }
                     } else {
                         val newId = repository.insertLink(
                             link.copy(
                                 url = normalizedUrl,
-                                folderId = link.folderId?.let { folderIdMap[it] }
+                                folderId = targetFolderId
                             )
                         )
                         insertedLinks.add(newId to normalizedUrl)
                         importedCount++
                     }
                     _progress.update { it.copy(progress = index + 1) }
+                }
+
+                if (importMode == "sync_and_clean") {
+                    repeat(3) {
+                        val allFolders = repository.getAllFolders().first()
+                        allFolders.forEach { folder ->
+                            val folderLinks = repository.getLinksByFolder(folder.id).first()
+                            val subFolders = repository.getFoldersByParent(folder.id).first()
+                            if (folderLinks.isEmpty() && subFolders.isEmpty()) {
+                                repository.deleteFolder(folder)
+                            }
+                        }
+                    }
                 }
 
                 // Fetch metadata in parallel

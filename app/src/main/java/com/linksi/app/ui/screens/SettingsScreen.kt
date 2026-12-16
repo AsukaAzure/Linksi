@@ -585,7 +585,8 @@ fun SettingsScreen(
             exportFileName = ::exportFileName,
             onToggleIncludeLocked = viewModel::setExportIncludeLocked,
             onMinimizeImport = viewModel::minimizeImport,
-            onDismissImportResult = viewModel::dismissImportResult
+            onDismissImportResult = viewModel::dismissImportResult,
+            onSetImportMode = viewModel::setImportMode
         )
     }
 

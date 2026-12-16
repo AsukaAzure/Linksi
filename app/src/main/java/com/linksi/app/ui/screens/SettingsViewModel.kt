@@ -61,7 +61,8 @@ data class SettingsUiState(
     val showQuickFilters: Boolean = true,
     val globalPreventScreenshot: Boolean = false,
     val exportIncludeLocked: Boolean = false,
-    val redditClientId: String = ""
+    val redditClientId: String = "",
+    val importMode: String = "sync_and_clean"
 )
 
 @HiltViewModel
@@ -126,7 +127,8 @@ class SettingsViewModel @Inject constructor(
                         showQuickFilters = prefs[SHOW_QUICK_FILTERS] ?: true,
                         globalPreventScreenshot = prefs[GLOBAL_PREVENT_SCREENSHOT] ?: false,
                         exportIncludeLocked = prefs[EXPORT_INCLUDE_LOCKED] ?: false,
-                        redditClientId = prefs[REDDIT_CLIENT_ID] ?: ""
+                        redditClientId = prefs[REDDIT_CLIENT_ID] ?: "",
+                        importMode = prefs[IMPORT_MODE] ?: "sync_and_clean"
                     )
                 }
             }
@@ -262,7 +264,14 @@ class SettingsViewModel @Inject constructor(
     }
 
     fun importFile(context: Context, uri: Uri) {
-        backgroundImportManager.startImport(uri)
+        backgroundImportManager.startImport(uri, _uiState.value.importMode)
+    }
+
+    fun setImportMode(mode: String) {
+        viewModelScope.launch {
+            context.dataStore.edit { it[IMPORT_MODE] = mode }
+            _uiState.update { it.copy(importMode = mode) }
+        }
     }
 
     fun setAiEnabled(enabled: Boolean) {

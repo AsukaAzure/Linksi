@@ -29,7 +29,8 @@ fun ImportExportScreen(
     exportFileName: (String) -> String,
     onToggleIncludeLocked: (Boolean) -> Unit,
     onMinimizeImport: () -> Unit,
-    onDismissImportResult: () -> Unit
+    onDismissImportResult: () -> Unit,
+    onSetImportMode: (String) -> Unit
 ) {
     BackHandler { onBack() }
 
@@ -92,6 +93,38 @@ fun ImportExportScreen(
                         title = stringResource(R.string.export_html_title),
                         subtitle = stringResource(R.string.export_html_subtitle),
                         onClick = { exportHtmlLauncher.launch(exportFileName("html")) }
+                    )
+                }
+            }
+
+            // Import Mode
+            item { SectionHeader(stringResource(R.string.import_mode_title), Icons.Outlined.Sync) }
+            item {
+                SettingsCard {
+                    SettingsItem(
+                        icon = Icons.Outlined.Sync,
+                        title = stringResource(R.string.import_mode_sync),
+                        subtitle = stringResource(R.string.import_mode_sync_desc),
+                        onClick = { onSetImportMode("sync_and_clean") },
+                        trailingContent = {
+                            RadioButton(
+                                selected = state.importMode == "sync_and_clean",
+                                onClick = { onSetImportMode("sync_and_clean") }
+                            )
+                        }
+                    )
+                    HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+                    SettingsItem(
+                        icon = Icons.Outlined.ContentCopy,
+                        title = stringResource(R.string.import_mode_skip),
+                        subtitle = stringResource(R.string.import_mode_skip_desc),
+                        onClick = { onSetImportMode("skip_duplicates") },
+                        trailingContent = {
+                            RadioButton(
+                                selected = state.importMode == "skip_duplicates",
+                                onClick = { onSetImportMode("skip_duplicates") }
+                            )
+                        }
                     )
                 }
             }

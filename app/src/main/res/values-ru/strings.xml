@@ -254,6 +254,12 @@
     <string name="import_json_subtitle">Восстановление из .json файла, экспортированного из Linksi</string>
     <string name="import_browser_title">Импорт закладок браузера</string>
     <string name="import_browser_subtitle">Импорт из HTML-экспорта Chrome, Firefox, Safari</string>
+    <string name="import_mode_title">Режим импорта</string>
+    <string name="import_mode_subtitle">Выберите способ обработки дубликатов ссылок и папок</string>
+    <string name="import_mode_sync">Синхронизация с импортированными папками и очистка дубликатов</string>
+    <string name="import_mode_sync_desc">Импорт в существующие/новые папки, перемещение дубликатов и удаление пустых папок</string>
+    <string name="import_mode_skip">Пропускать дубликаты</string>
+    <string name="import_mode_skip_desc">Игнорировать URL-адреса, которые уже существуют в Linksi</string>
     <string name="fetching_metadata_phase">Загрузка метаданных…</string>
     <string name="fetching_metadata_desc">Загрузка заголовков и превью для каждой ссылки. Это может занять некоторое время.</string>
     <string name="please_wait">Пожалуйста, подождите…</string>

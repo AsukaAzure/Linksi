@@ -254,6 +254,12 @@
     <string name="import_json_subtitle">从 Linksi 导出的 .json 文件恢复</string>
     <string name="import_browser_title">导入浏览器书签</string>
     <string name="import_browser_subtitle">从 Chrome、Firefox、Safari HTML 导出文件导入</string>
+    <string name="import_mode_title">导入模式</string>
+    <string name="import_mode_subtitle">选择如何处理重复的链接和文件夹</string>
+    <string name="import_mode_sync">与导入的文件夹同步并清理重复项</string>
+    <string name="import_mode_sync_desc">导入到匹配或新文件夹中，重新定位旧重复项，并清理空文件夹</string>
+    <string name="import_mode_skip">跳过重复项</string>
+    <string name="import_mode_skip_desc">忽略 Linksi 中已存在的任何 URL</string>
     <string name="fetching_metadata_phase">正在获取元数据…</string>
     <string name="fetching_metadata_desc">正在为每个链接获取标题和预览图像。这可能需要一点时间。</string>
     <string name="please_wait">请稍候…</string>

@@ -258,6 +258,12 @@
     <string name="import_json_subtitle">Restore from a .json file exported from Linksi</string>
     <string name="import_browser_title">Import browser bookmarks</string>
     <string name="import_browser_subtitle">Import from Chrome, Firefox, Safari HTML export</string>
+    <string name="import_mode_title">Import Mode</string>
+    <string name="import_mode_subtitle">Choose how duplicate links and folders are handled</string>
+    <string name="import_mode_sync">Sync with Imported Folders &amp; Clean Duplicates</string>
+    <string name="import_mode_sync_desc">Import into exact-matched/new folders, relocate old duplicates, and clean empty folders</string>
+    <string name="import_mode_skip">Skip Duplicates</string>
+    <string name="import_mode_skip_desc">Ignore any URL that already exists in Linksi</string>
     <string name="fetching_metadata_phase">Fetching metadata…</string>
     <string name="fetching_metadata_desc">Fetching titles and preview images for each link. This may take a moment.</string>
     <string name="please_wait">Please wait…</string>
